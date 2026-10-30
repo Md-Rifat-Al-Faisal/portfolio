@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "MD Rifat Al Faisal | Full-Stack Web Developer",
+  title: "Md. Rifat Al Faisal | Full-Stack Web Developer",
   description:
-    "Portfolio of MD Rifat Al Faisal — Full-Stack Web Developer specialized in Next.js, React, Tailwind CSS, and scalable web architectures.",
+    "Portfolio of Md. Rifat Al Faisal — Full-Stack Web Developer specialized in Next.js, React, Tailwind CSS, and scalable web architectures.",
 };
 
 export default function RootLayout({

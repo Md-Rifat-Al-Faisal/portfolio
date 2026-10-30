@@ -20,6 +20,14 @@ const config: Config = {
           subtle: "var(--accent-subtle)",
           border: "var(--accent-border)",
         },
+        neo: {
+          yellow: "#FFE600",
+          pink: "#FF66C4",
+          cyan: "#00F0FF",
+          purple: "#B388FF",
+          green: "#00F59B",
+          orange: "#FF5722",
+        },
         glass: {
           DEFAULT: "var(--glass-bg)",
           hover: "var(--glass-bg-hover)",
@@ -66,6 +74,12 @@ const config: Config = {
           "rose-text": "var(--badge-rose-text)",
           "rose-border": "var(--badge-rose-border)",
         },
+      },
+      boxShadow: {
+        'brutal-sm': '3px 3px 0px 0px #000000',
+        'brutal': '6px 6px 0px 0px #000000',
+        'brutal-lg': '8px 8px 0px 0px #000000',
+        'brutal-xl': '12px 12px 0px 0px #000000',
       },
     },
   },

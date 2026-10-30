@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, X } from "lucide-react";
+import { ExternalLink, RotateCw, Sparkles, X, CheckCircle2, ArrowRight } from "lucide-react";
 
 const GithubIcon = ({ size = 16 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
@@ -18,6 +18,7 @@ const projects = [
     description: "Full-Stack Next.js E-Commerce Platform",
     image: "/projects/bazar-dor.png",
     tagline: "E-Commerce",
+    badgeColor: "bg-badge-blue-bg text-badge-blue-text border-badge-blue-border",
     techStack: [
       "Next.js App Router",
       "React",
@@ -26,18 +27,19 @@ const projects = [
       "BetterAuth",
     ],
     challenges:
-      "Managing secure user authentication sessions and implementing highly efficient, dynamic client-side product routing and sorting.",
+      "Architected secure session management and implemented high-efficiency, sub-second client-side routing, filtering, and catalog state hydration.",
     futurePlans:
-      "Integrating a live payment gateway and an admin dashboard for inventory management.",
-    liveLink: "#",
-    githubLink: "#",
+      "Integrating Stripe & bKash payment gateways, plus a full merchant analytics and inventory management control plane.",
+    liveLink: "https://bazar-dor-eight-beta.vercel.app/",
+    githubLink: "https://github.com/Md-Rifat-Al-Faisal/bazar-dor",
   },
   {
     id: 2,
     title: "RenoCalcHub",
     description: "High-Performance Construction Calculator Suite",
     image: "/projects/renocalchub.png",
-    tagline: "Calculators & Utilities",
+    tagline: "Calculators",
+    badgeColor: "bg-badge-emerald-bg text-badge-emerald-text border-badge-emerald-border",
     techStack: [
       "JavaScript",
       "HTML/CSS",
@@ -46,156 +48,319 @@ const projects = [
       "Fuse.js",
     ],
     challenges:
-      "Processing complex mathematical logic across 27+ distinct calculators while maintaining sub-millisecond search speeds using Fuse.js.",
+      "Synthesizing high-precision mathematical formulas across 27+ calculators while maintaining sub-millisecond client-side fuzzy search speeds using Fuse.js.",
     futurePlans:
-      "Converting the architecture to React/Next.js for easier component reuse and adding user accounts to save calculation history.",
-    liveLink: "#",
-    githubLink: "#",
+      "Migrating to Next.js 16 Server Components and introducing saved user calculation histories with PDF quotation exports.",
+    liveLink: "https://renocalchub.com",
+    githubLink: "https://github.com/Md-Rifat-Al-Faisal/RenoCalcHub",
   },
   {
     id: 3,
     title: "ArtScale",
-    description: "AI-Powered Image Upscaling Desktop App",
+    description: "AI-Powered Image Upscaling Desktop Application",
     image: "/projects/artscale.png",
-    tagline: "Desktop & AI Tool",
+    tagline: "AI Desktop App",
+    badgeColor: "bg-badge-purple-bg text-badge-purple-text border-badge-purple-border",
     techStack: ["React", "Electron", "Python", "Real-ESRGAN"],
     challenges:
-      "Bridging a Python-based AI model with a React frontend inside a unified desktop application environment.",
+      "Bridging a local Python Real-ESRGAN super-resolution deep learning model with an Electron-React desktop client seamlessly without IPC bottlenecking.",
     futurePlans:
-      "Adding batch processing capabilities and cloud-sync functionality for upscaled assets.",
-    liveLink: "#",
-    githubLink: "#",
+      "Adding multi-threaded batch upscaling, custom checkpoint fine-tuning, and cloud asset synchronization.",
+    liveLink: "https://art-scale-six.vercel.app/",
+    githubLink: "https://github.com/Md-Rifat-Al-Faisal/ArtScale",
   },
 ];
 
 export default function Projects() {
+  const [flippedCards, setFlippedCards] = useState<Record<number, boolean>>({});
   const [selectedProject, setSelectedProject] = useState<number | null>(null);
+
+  const toggleFlip = (id: number) => {
+    setFlippedCards((prev) => ({
+      ...prev,
+      [id]: !prev[id],
+    }));
+  };
 
   const activeProject = projects.find((p) => p.id === selectedProject);
 
   return (
     <section id="projects" className="py-24 relative">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="text-center mb-12">
-          <span className="text-xs font-semibold uppercase tracking-widest text-accent bg-accent-subtle px-3.5 py-1.5 rounded-full border border-accent-border inline-block mb-3">
-            Portfolio
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-primary tracking-tight">
+      <motion.div
+        initial={{ opacity: 0, y: 25 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-50px" }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="max-w-6xl mx-auto px-6"
+      >
+        <div className="text-center mb-14">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent-subtle border border-accent-border mb-3 shadow-xs">
+            <Sparkles size={14} className="text-accent" />
+            <span className="text-xs font-semibold uppercase tracking-wider text-accent">
+              Portfolio Work
+            </span>
+          </div>
+
+          <h2 className="text-4xl md:text-5xl font-bold text-primary tracking-tight mb-4">
             Featured Projects
           </h2>
+
+          <p className="text-secondary text-base md:text-lg max-w-2xl mx-auto">
+            Architected for scalability, responsiveness, and speed. Click{" "}
+            <span className="text-accent font-semibold inline-flex items-center gap-1">
+              Flip Card <RotateCw size={14} className="inline" />
+            </span>{" "}
+            to view technical architecture and engineering challenges.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              whileHover={{ y: -6 }}
-              className="group bg-glass backdrop-blur-2xl border border-glass-border rounded-3xl overflow-hidden shadow-[0_8px_30px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_50px_rgba(0,0,0,0.08)] hover:border-glass-border-hover transition-all duration-300 flex flex-col justify-between cursor-pointer"
-              onClick={() => setSelectedProject(project.id)}
-            >
-              <div>
-                {/* Image Container with hover-zoom effect */}
-                <div className="relative h-52 w-full overflow-hidden bg-glass-subtle border-b border-glass-border">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  />
-                  <div className="absolute top-3 right-3">
-                    <span className="text-[11px] font-semibold tracking-wide uppercase px-3 py-1 rounded-full bg-glass-solid text-primary backdrop-blur-md border border-glass-border shadow-sm">
-                      {project.tagline}
-                    </span>
-                  </div>
-                </div>
+        {/* 3D Flip Project Card Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 perspective-2000">
+          {projects.map((project) => {
+            const isFlipped = !!flippedCards[project.id];
 
-                <div className="p-6">
-                  <h3 className="text-xl font-bold text-primary mb-2 group-hover:text-accent transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-secondary text-sm leading-relaxed mb-4">
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 mb-2">
-                    {project.techStack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="text-xs px-2.5 py-1 rounded-full bg-glass-subtle text-secondary border border-card-sub-border font-medium"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div className="px-6 pb-6 pt-0">
-                <button
-                  type="button"
-                  className="w-full text-center text-sm font-semibold py-2.5 rounded-2xl bg-glass-subtle group-hover:bg-btn-primary-bg group-hover:text-btn-primary-text text-primary transition-all duration-200 border border-card-sub-border shadow-sm"
+            return (
+              <div key={project.id} className="relative min-h-[520px] w-full">
+                <motion.div
+                  animate={{ rotateY: isFlipped ? 180 : 0 }}
+                  transition={{ duration: 0.65, ease: [0.23, 1, 0.32, 1] }}
+                  className="w-full h-full transform-style-3d relative rounded-3xl"
                 >
-                  View Details
-                </button>
+                  {/* FRONT SIDE */}
+                  <div
+                    className={`absolute inset-0 backface-hidden bg-white/70 backdrop-blur-2xl border border-black/[0.06] rounded-3xl overflow-hidden shadow-[0_10px_35px_rgba(0,0,0,0.03)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)] hover:border-accent/40 transition-shadow duration-300 flex flex-col justify-between group ${
+                      isFlipped ? "pointer-events-none" : ""
+                    }`}
+                  >
+                    <div>
+                      {/* Project Image */}
+                      <div className="relative h-48 w-full overflow-hidden bg-black/[0.02]">
+                        <Image
+                          src={project.image}
+                          alt={project.title}
+                          fill
+                          className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        />
+                        <div className="absolute top-3.5 right-3.5 flex items-center gap-2">
+                          <span
+                            className={`text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full border shadow-xs backdrop-blur-md ${project.badgeColor}`}
+                          >
+                            {project.tagline}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Card Content */}
+                      <div className="p-6">
+                        <div className="flex items-center justify-between gap-2 mb-2">
+                          <h3 className="text-xl font-bold text-primary group-hover:text-accent transition-colors">
+                            {project.title}
+                          </h3>
+                          {/* Flip Button on Front */}
+                          <button
+                            type="button"
+                            onClick={() => toggleFlip(project.id)}
+                            className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full bg-black/[0.04] hover:bg-accent-subtle text-muted hover:text-accent border border-black/[0.05] hover:border-accent-border transition-all active:scale-95 cursor-pointer"
+                            title="Flip to view architecture"
+                          >
+                            <RotateCw size={12} />
+                            <span>Flip</span>
+                          </button>
+                        </div>
+
+                        <p className="text-secondary text-sm leading-relaxed mb-4 font-normal">
+                          {project.description}
+                        </p>
+
+                        {/* Tech Badges */}
+                        <div className="flex flex-wrap gap-1.5 mb-2">
+                          {project.techStack.map((tech) => (
+                            <span
+                              key={tech}
+                              className="text-xs font-medium px-2.5 py-1 rounded-lg bg-black/[0.03] text-secondary border border-black/[0.04]"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Footer Actions */}
+                    <div className="p-6 pt-0">
+                      <div className="flex items-center gap-2 pt-4 border-t border-black/[0.05]">
+                        <a
+                          href={project.liveLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-semibold py-2.5 rounded-full bg-primary text-inverted hover:bg-black transition-all shadow-xs active:scale-95"
+                        >
+                          <ExternalLink size={13} />
+                          <span>Live Demo</span>
+                        </a>
+
+                        <a
+                          href={project.githubLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-3 py-2.5 rounded-full bg-black/[0.03] hover:bg-black/[0.07] text-primary border border-black/[0.06] transition-all active:scale-95"
+                          title="View Source Code"
+                        >
+                          <GithubIcon size={14} />
+                          <span>Code</span>
+                        </a>
+
+                        <button
+                          type="button"
+                          onClick={() => setSelectedProject(project.id)}
+                          className="inline-flex items-center justify-center text-xs font-semibold p-2.5 rounded-full bg-accent-subtle hover:bg-accent text-accent hover:text-white border border-accent-border transition-all active:scale-95"
+                          title="Open Detailed Modal"
+                        >
+                          <ArrowRight size={14} />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* BACK SIDE (Architecture & Challenges) */}
+                  <div
+                    className={`absolute inset-0 backface-hidden rotate-y-180 bg-white/95 backdrop-blur-3xl border border-accent/30 rounded-3xl p-6 md:p-7 shadow-[0_16px_50px_rgba(0,113,227,0.08)] flex flex-col justify-between ${
+                      !isFlipped ? "pointer-events-none" : ""
+                    }`}
+                  >
+                    <div>
+                      {/* Back Header */}
+                      <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-black/[0.06]">
+                        <div>
+                          <h3 className="text-lg font-bold text-primary">
+                            {project.title}
+                          </h3>
+                          <span className="text-xs font-semibold text-accent">
+                            Engineering Blueprint
+                          </span>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => toggleFlip(project.id)}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-accent text-white hover:bg-accent-hover transition-all active:scale-95 cursor-pointer shadow-xs"
+                        >
+                          <RotateCw size={12} />
+                          <span>Flip Front</span>
+                        </button>
+                      </div>
+
+                      {/* Technical Challenges */}
+                      <div className="mb-4">
+                        <div className="flex items-center gap-1.5 text-xs font-bold text-primary mb-1">
+                          <CheckCircle2 size={13} className="text-accent" />
+                          <span>Challenges &amp; Solutions</span>
+                        </div>
+                        <p className="text-xs text-secondary leading-relaxed bg-black/[0.02] p-3 rounded-2xl border border-black/[0.04]">
+                          {project.challenges}
+                        </p>
+                      </div>
+
+                      {/* Future Roadmap */}
+                      <div>
+                        <div className="flex items-center gap-1.5 text-xs font-bold text-primary mb-1">
+                          <Sparkles size={13} className="text-purple-600" />
+                          <span>Roadmap &amp; Planned Features</span>
+                        </div>
+                        <p className="text-xs text-secondary leading-relaxed bg-black/[0.02] p-3 rounded-2xl border border-black/[0.04]">
+                          {project.futurePlans}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Back Links */}
+                    <div className="pt-4 border-t border-black/[0.05] flex items-center gap-2">
+                      <a
+                        href={project.liveLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-semibold py-2.5 rounded-full bg-accent text-white hover:bg-accent-hover transition-all shadow-xs"
+                      >
+                        <ExternalLink size={13} />
+                        <span>Open Live App</span>
+                      </a>
+                      <a
+                        href={project.githubLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-4 py-2.5 rounded-full bg-black/[0.04] hover:bg-black/[0.08] text-primary border border-black/[0.06] transition-all"
+                      >
+                        <GithubIcon size={14} />
+                        <span>Repo</span>
+                      </a>
+                    </div>
+                  </div>
+                </motion.div>
               </div>
-            </motion.div>
-          ))}
+            );
+          })}
         </div>
 
-        {/* Glassmorphism Modal / Dialog */}
+        {/* Apple Frosted Modal Dialog */}
         <AnimatePresence>
           {activeProject && (
             <motion.div
-              className="fixed inset-0 z-50 bg-backdrop-overlay backdrop-blur-md flex items-center justify-center p-4 md:p-6"
+              className="fixed inset-0 z-50 bg-black/35 backdrop-blur-md flex items-center justify-center p-4 md:p-6"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedProject(null)}
             >
               <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.25, ease: "easeOut" }}
-                className="relative max-w-2xl w-full bg-glass-solid backdrop-blur-3xl border border-glass-border rounded-3xl p-6 md:p-8 max-h-[90vh] overflow-y-auto shadow-2xl text-primary"
+                initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="bg-white/95 backdrop-blur-3xl border border-black/[0.08] rounded-3xl max-w-2xl w-full p-6 md:p-8 shadow-[0_25px_70px_rgba(0,0,0,0.15)] relative max-h-[90vh] overflow-y-auto"
                 onClick={(e) => e.stopPropagation()}
               >
-                {/* Close Button */}
                 <button
-                  className="absolute top-5 right-5 w-9 h-9 rounded-full bg-glass-subtle hover:bg-glass-subtle-hover flex items-center justify-center text-muted hover:text-primary transition-all border border-card-sub-border"
+                  type="button"
                   onClick={() => setSelectedProject(null)}
+                  className="absolute top-5 right-5 p-2 rounded-full bg-black/[0.05] hover:bg-black/[0.1] text-secondary hover:text-primary transition-all active:scale-95"
                   aria-label="Close modal"
                 >
                   <X size={18} />
                 </button>
 
-                <div className="mb-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-accent bg-accent-subtle px-3 py-1 rounded-full border border-accent-border">
-                    {activeProject.tagline}
-                  </span>
+                <div className="relative h-56 sm:h-64 w-full rounded-2xl overflow-hidden mb-6 border border-black/[0.05]">
+                  <Image
+                    src={activeProject.image}
+                    alt={activeProject.title}
+                    fill
+                    className="object-cover"
+                  />
+                  <div className="absolute top-3 left-3">
+                    <span
+                      className={`text-xs font-semibold uppercase tracking-wider px-3.5 py-1.5 rounded-full border shadow-xs backdrop-blur-md ${activeProject.badgeColor}`}
+                    >
+                      {activeProject.tagline}
+                    </span>
+                  </div>
                 </div>
 
-                <h3 className="text-2xl md:text-3xl font-bold text-primary mt-3 mb-1">
+                <h3 className="text-2xl md:text-3xl font-bold text-primary mb-2">
                   {activeProject.title}
                 </h3>
-                <p className="text-secondary font-medium text-base mb-6">
+                <p className="text-secondary text-base mb-5 font-normal">
                   {activeProject.description}
                 </p>
 
-                {/* Main Tech Stack */}
-                <div className="mb-6">
-                  <p className="text-xs uppercase tracking-wider text-muted font-semibold mb-2.5">
-                    Main Tech Stack
-                  </p>
+                <div className="mb-5">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-muted mb-2">
+                    Technologies Employed
+                  </h4>
                   <div className="flex flex-wrap gap-2">
                     {activeProject.techStack.map((tech) => (
                       <span
                         key={tech}
-                        className="text-xs font-medium px-3 py-1.5 rounded-full bg-glass-subtle text-primary border border-card-sub-border"
+                        className="text-xs font-medium px-3 py-1 rounded-full bg-accent-subtle text-accent border border-accent-border"
                       >
                         {tech}
                       </span>
@@ -203,55 +368,52 @@ export default function Projects() {
                   </div>
                 </div>
 
-                {/* Links */}
-                <div className="flex flex-wrap gap-3.5 mb-8">
-                  <a
-                    href={activeProject.liveLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-accent hover:bg-accent-hover text-inverted px-6 py-2.5 rounded-2xl transition-all flex items-center gap-2 text-sm font-semibold shadow-sm hover:shadow"
-                  >
-                    <ExternalLink size={16} />
-                    Live Demo
-                  </a>
-                  <a
-                    href={activeProject.githubLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-btn-secondary-bg hover:bg-btn-secondary-hover text-btn-secondary-text border border-btn-secondary-border px-6 py-2.5 rounded-2xl transition-all flex items-center gap-2 text-sm font-semibold"
-                  >
-                    <GithubIcon size={16} />
-                    GitHub Repo
-                  </a>
-                </div>
-
-                {/* Subsections: Challenges Faced & Future Plans */}
-                <div className="space-y-4 pt-4 border-t border-divider">
-                  <div className="bg-card-sub border border-card-sub-border rounded-2xl p-5">
-                    <h4 className="text-base font-bold text-primary mb-2 flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-badge-purple-text" />
-                      Challenges Faced
+                <div className="space-y-4 mb-6">
+                  <div className="p-4 rounded-2xl bg-black/[0.02] border border-black/[0.04]">
+                    <h4 className="text-xs font-bold text-primary mb-1">
+                      Key Engineering Challenges &amp; Architectural Decisions
                     </h4>
-                    <p className="text-secondary text-sm leading-relaxed">
+                    <p className="text-sm text-secondary leading-relaxed font-normal">
                       {activeProject.challenges}
                     </p>
                   </div>
 
-                  <div className="bg-card-sub border border-card-sub-border rounded-2xl p-5">
-                    <h4 className="text-base font-bold text-primary mb-2 flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-accent" />
-                      Future Plans
+                  <div className="p-4 rounded-2xl bg-black/[0.02] border border-black/[0.04]">
+                    <h4 className="text-xs font-bold text-primary mb-1">
+                      Future Improvements &amp; Roadmap
                     </h4>
-                    <p className="text-secondary text-sm leading-relaxed">
+                    <p className="text-sm text-secondary leading-relaxed font-normal">
                       {activeProject.futurePlans}
                     </p>
                   </div>
+                </div>
+
+                <div className="flex flex-col sm:flex-row items-center gap-3">
+                  <a
+                    href={activeProject.liveLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 bg-primary text-inverted hover:bg-black font-medium text-sm py-3 px-6 rounded-full shadow-sm hover:shadow-md transition-all active:scale-95"
+                  >
+                    <ExternalLink size={16} />
+                    <span>Visit Live Application</span>
+                  </a>
+
+                  <a
+                    href={activeProject.githubLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-black/[0.04] hover:bg-black/[0.08] text-primary font-medium text-sm py-3 px-6 rounded-full border border-black/[0.06] transition-all active:scale-95"
+                  >
+                    <GithubIcon size={16} />
+                    <span>View GitHub Repository</span>
+                  </a>
                 </div>
               </motion.div>
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
+      </motion.div>
     </section>
   );
 }

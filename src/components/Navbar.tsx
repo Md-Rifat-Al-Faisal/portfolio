@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
@@ -13,50 +13,65 @@ const navLinks = [
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-glass backdrop-blur-2xl border-b border-glass-border transition-all duration-300 shadow-[0_2px_20px_rgba(0,0,0,0.03)]">
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-white/75 backdrop-blur-2xl border-b border-black/[0.06] shadow-[0_4px_20px_rgba(0,0,0,0.03)]"
+          : "bg-white/40 backdrop-blur-xl border-b border-black/[0.03]"
+      }`}
+    >
       <div className="max-w-6xl mx-auto px-6">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
+          {/* Logo with Apple Minimalist Style */}
           <a
             href="#hero"
-            className="text-primary text-lg md:text-xl font-bold tracking-tight hover:opacity-80 transition-opacity flex items-center gap-2"
+            className="inline-flex items-center gap-2.5 font-semibold text-primary text-base tracking-tight hover:opacity-80 transition-opacity"
           >
-            <span className="w-2.5 h-2.5 rounded-full bg-accent shadow-sm" />
-            MD Rifat Al Faisal
+            <span className="w-2.5 h-2.5 rounded-full bg-accent shadow-[0_0_8px_rgba(0,113,227,0.5)]" />
+            <span>Md. Rifat Al Faisal</span>
           </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1 bg-glass-subtle p-1.5 rounded-full border border-card-sub-border">
+          {/* Desktop Navigation Links — Frosted Capsule */}
+          <div className="hidden md:flex items-center gap-1 bg-black/[0.03] p-1 rounded-full border border-black/[0.05]">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="text-muted hover:text-primary hover:bg-glass-hover px-4 py-1.5 rounded-full transition-all duration-200 text-sm font-medium"
+                className="text-secondary hover:text-primary hover:bg-white/90 text-sm font-medium px-4 py-1.5 rounded-full transition-all duration-200"
               >
                 {link.label}
               </a>
             ))}
           </div>
 
-          {/* Contact quick CTA on Desktop */}
+          {/* Contact CTA */}
           <div className="hidden md:block">
             <a
               href="#contact"
-              className="bg-btn-primary-bg hover:bg-btn-primary-hover text-btn-primary-text text-xs font-semibold px-4 py-2 rounded-full transition-all duration-200 shadow-sm hover:shadow"
+              className="inline-flex items-center gap-1.5 bg-primary text-inverted hover:bg-black text-sm font-medium px-5 py-2 rounded-full shadow-sm hover:shadow-md transition-all active:scale-95"
             >
-              Let&apos;s Talk
+              Contact Me
             </a>
           </div>
 
           {/* Mobile Hamburger */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-primary p-2 rounded-full hover:bg-glass-subtle transition-colors"
+            className="md:hidden p-2 rounded-full bg-black/[0.04] text-primary hover:bg-black/[0.08] active:scale-95 transition-all"
             aria-label="Toggle menu"
           >
-            {isOpen ? <X size={22} /> : <Menu size={22} />}
+            {isOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
@@ -67,13 +82,13 @@ export default function Navbar() {
           isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0 pointer-events-none"
         }`}
       >
-        <div className="bg-glass-solid backdrop-blur-2xl border-t border-glass-border px-6 py-5 flex flex-col gap-2 shadow-2xl">
+        <div className="bg-white/90 backdrop-blur-2xl border-t border-black/[0.06] px-6 py-5 flex flex-col gap-2 shadow-xl">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
               onClick={() => setIsOpen(false)}
-              className="text-secondary hover:text-primary hover:bg-glass-subtle-hover px-4 py-2.5 rounded-2xl transition-colors text-base font-medium flex items-center justify-between"
+              className="text-secondary hover:text-primary font-medium text-base px-4 py-2.5 rounded-2xl hover:bg-black/[0.03] transition-colors flex items-center justify-between"
             >
               <span>{link.label}</span>
               <span className="text-muted text-sm">→</span>
@@ -82,9 +97,9 @@ export default function Navbar() {
           <a
             href="#contact"
             onClick={() => setIsOpen(false)}
-            className="mt-2 text-center bg-btn-primary-bg hover:bg-btn-primary-hover text-btn-primary-text font-medium py-3 rounded-2xl transition-all shadow-md text-sm"
+            className="mt-2 text-center bg-primary text-inverted font-medium py-3 rounded-2xl shadow-sm active:scale-95 transition-all text-sm"
           >
-            Let&apos;s Connect
+            Contact Me
           </a>
         </div>
       </div>
