@@ -12,15 +12,10 @@ export default function CursorFollower() {
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
 
-  // Spring physics for trailing companion orb
-  const springConfig = { damping: 24, stiffness: 260, mass: 0.5 };
+  // Smooth, responsive spring physics for the cursor ring
+  const springConfig = { damping: 25, stiffness: 320, mass: 0.35 };
   const smoothX = useSpring(cursorX, springConfig);
   const smoothY = useSpring(cursorY, springConfig);
-
-  // Tighter spring for the center dot
-  const dotConfig = { damping: 35, stiffness: 600, mass: 0.1 };
-  const dotX = useSpring(cursorX, dotConfig);
-  const dotY = useSpring(cursorY, dotConfig);
 
   useEffect(() => {
     // Only enable on desktop pointer devices
@@ -48,6 +43,7 @@ export default function CursorFollower() {
           target.closest("a") ||
           target.closest("input") ||
           target.closest("textarea") ||
+          target.closest("[role='button']") ||
           target.closest("[data-cursor='hover']"))
       ) {
         setIsHovered(true);
@@ -77,7 +73,7 @@ export default function CursorFollower() {
 
   return (
     <div className="fixed inset-0 pointer-events-none z-[9999] overflow-hidden">
-      {/* Outer Ethereal Companion Orb */}
+      {/* Precision Apple Glass Ring Companion (Hollow, never blurs or obscures text) */}
       <motion.div
         style={{
           x: smoothX,
@@ -86,34 +82,18 @@ export default function CursorFollower() {
           translateY: "-50%",
         }}
         animate={{
-          width: isHovered ? 52 : isClicking ? 28 : 38,
-          height: isHovered ? 52 : isClicking ? 28 : 38,
-          backgroundColor: isHovered
-            ? "rgba(0, 113, 227, 0.12)"
-            : "rgba(0, 113, 227, 0.08)",
+          width: isHovered ? 56 : isClicking ? 26 : 34,
+          height: isHovered ? 56 : isClicking ? 26 : 34,
           borderColor: isHovered
-            ? "rgba(0, 113, 227, 0.35)"
-            : "rgba(0, 113, 227, 0.2)",
-          backdropFilter: isHovered ? "blur(4px)" : "blur(2px)",
+            ? "rgba(0, 113, 227, 0.65)"
+            : "rgba(0, 113, 227, 0.35)",
+          boxShadow: isHovered
+            ? "0 0 18px rgba(0, 113, 227, 0.28), inset 0 0 8px rgba(0, 113, 227, 0.12)"
+            : "0 0 10px rgba(0, 113, 227, 0.1)",
+          scale: isClicking ? 0.85 : 1,
         }}
-        transition={{ type: "spring", damping: 20, stiffness: 300 }}
-        className="rounded-full border shadow-[0_0_20px_rgba(0,113,227,0.12)]"
-      />
-
-      {/* Inner Precision Apple Dot */}
-      <motion.div
-        style={{
-          x: dotX,
-          y: dotY,
-          translateX: "-50%",
-          translateY: "-50%",
-        }}
-        animate={{
-          scale: isHovered ? 1.4 : isClicking ? 0.7 : 1,
-          opacity: isHovered ? 0.9 : 0.8,
-        }}
-        transition={{ type: "spring", damping: 25, stiffness: 500 }}
-        className="w-2 h-2 rounded-full bg-accent shadow-xs"
+        transition={{ type: "spring", damping: 22, stiffness: 340 }}
+        className="rounded-full border-[1.5px] bg-transparent pointer-events-none"
       />
     </div>
   );

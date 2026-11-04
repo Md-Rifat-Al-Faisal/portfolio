@@ -59,9 +59,10 @@ export default function Navbar() {
           <div className="hidden md:block">
             <a
               href="#contact"
-              className="inline-flex items-center gap-1.5 bg-primary text-inverted hover:bg-black text-sm font-medium px-5 py-2 rounded-full shadow-sm hover:shadow-md transition-all active:scale-95"
+              className="relative overflow-hidden group inline-flex items-center gap-1.5 bg-primary text-inverted hover:bg-black text-sm font-semibold px-5 py-2 rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.12)] hover:shadow-[0_6px_20px_rgba(0,113,227,0.25)] hover:scale-[1.04] active:scale-[0.96] transition-all duration-300"
             >
-              Contact Me
+              <span className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-[300%] transition-transform duration-1000 ease-out pointer-events-none" />
+              <span className="relative z-10">Contact Me</span>
             </a>
           </div>
 

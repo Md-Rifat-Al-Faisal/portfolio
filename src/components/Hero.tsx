@@ -17,23 +17,16 @@ const LinkedinIcon = ({ size = 18 }: { size?: number }) => (
   </svg>
 );
 
-const TwitterIcon = ({ size = 18 }: { size?: number }) => (
+const XIcon = ({ size = 18 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-  </svg>
-);
-
-const FacebookIcon = ({ size = 18 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
-    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
   </svg>
 );
 
 const socialLinks = [
   { icon: GithubIcon, href: "https://github.com/Md-Rifat-Al-Faisal", label: "GitHub" },
   { icon: LinkedinIcon, href: "https://www.linkedin.com/in/md-rifat-al-faisal", label: "LinkedIn" },
-  { icon: TwitterIcon, href: "https://twitter.com", label: "Twitter" },
-  { icon: FacebookIcon, href: "https://facebook.com", label: "Facebook" },
+  { icon: XIcon, href: "https://x.com/Rft31084328", label: "X (@Rft31084328)" },
   { icon: Mail, href: "mailto:mdrifatalfaisal@gmail.com", label: "Email" },
 ];
 
@@ -71,28 +64,31 @@ export default function Hero() {
               Next.js ecosystems.
             </p>
 
-            {/* Action Buttons: Apple Signature Buttons */}
+            {/* Action Buttons: Enhanced Apple Pop & Shimmer */}
             <div className="flex flex-col sm:flex-row items-center gap-4 justify-center md:justify-start mb-10">
               <a
                 href="/resume.pdf"
                 download="Md_Rifat_Al_Faisal_Resume.pdf"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary text-inverted hover:bg-black font-medium text-sm px-7 py-3.5 rounded-full shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
+                className="relative overflow-hidden group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-primary text-inverted hover:bg-black font-semibold text-sm px-8 py-4 rounded-full shadow-[0_4px_14px_rgba(0,0,0,0.12)] hover:shadow-[0_10px_28px_rgba(0,0,0,0.24)] hover:scale-[1.03] active:scale-[0.97] transition-all duration-300 cursor-pointer"
               >
-                <Download size={18} />
-                <span>Download Resume</span>
+                {/* Apple Liquid Glass Sheen */}
+                <span className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-[300%] transition-transform duration-1000 ease-out pointer-events-none" />
+                <Download size={18} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-110" />
+                <span className="relative z-10">Download Resume</span>
               </a>
 
               <a
                 href="#projects"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/80 hover:bg-white text-primary font-medium text-sm px-7 py-3.5 rounded-full border border-black/[0.08] shadow-xs hover:shadow-sm hover:-translate-y-0.5 active:translate-y-0 transition-all"
+                className="relative overflow-hidden group w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/80 hover:bg-white text-primary font-semibold text-sm px-8 py-4 rounded-full border border-black/[0.08] hover:border-accent/40 shadow-xs hover:shadow-[0_8px_25px_rgba(0,113,227,0.16)] hover:scale-[1.03] active:scale-[0.97] transition-all duration-300"
               >
-                <span>View Projects</span>
-                <ArrowUpRight size={16} className="text-muted" />
+                <span className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-accent/10 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-[300%] transition-transform duration-1000 ease-out pointer-events-none" />
+                <span className="relative z-10">View Projects</span>
+                <ArrowUpRight size={17} className="text-muted group-hover:text-accent transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             </div>
 
-            {/* Social Icons in Frosted Glass Pills */}
-            <div className="flex items-center gap-2.5 justify-center md:justify-start flex-wrap">
+            {/* Social Icons in Enhanced Glass Pills */}
+            <div className="flex items-center gap-3 justify-center md:justify-start flex-wrap">
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
@@ -100,7 +96,7 @@ export default function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="w-10 h-10 rounded-full bg-white/70 hover:bg-white text-secondary hover:text-accent border border-black/[0.06] shadow-xs hover:shadow-sm hover:-translate-y-0.5 active:scale-95 transition-all flex items-center justify-center"
+                  className="w-11 h-11 rounded-full bg-white/70 hover:bg-white text-secondary hover:text-accent border border-black/[0.06] hover:border-accent/40 shadow-xs hover:shadow-[0_6px_20px_rgba(0,113,227,0.2)] hover:-translate-y-1 hover:scale-110 active:scale-95 transition-all duration-200 flex items-center justify-center"
                 >
                   <social.icon size={18} />
                 </a>

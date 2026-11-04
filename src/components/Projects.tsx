@@ -194,17 +194,18 @@ export default function Projects() {
                           href={project.liveLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-semibold py-2.5 rounded-full bg-primary text-inverted hover:bg-black transition-all shadow-xs active:scale-95"
+                          className="relative overflow-hidden group/btn flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-semibold py-2.5 rounded-full bg-primary text-inverted hover:bg-black hover:scale-[1.03] active:scale-[0.97] shadow-xs hover:shadow-[0_6px_20px_rgba(0,113,227,0.22)] transition-all duration-300"
                         >
-                          <ExternalLink size={13} />
-                          <span>Live Demo</span>
+                          <span className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 -translate-x-full group-hover/btn:translate-x-[300%] transition-transform duration-1000 ease-out pointer-events-none" />
+                          <ExternalLink size={13} className="relative z-10 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                          <span className="relative z-10">Live Demo</span>
                         </a>
 
                         <a
                           href={project.githubLink}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-3 py-2.5 rounded-full bg-black/[0.03] hover:bg-black/[0.07] text-primary border border-black/[0.06] transition-all active:scale-95"
+                          className="inline-flex items-center justify-center gap-1.5 text-xs font-semibold px-3.5 py-2.5 rounded-full bg-white/70 hover:bg-white text-primary border border-black/[0.06] hover:border-accent/40 shadow-xs hover:shadow-sm hover:scale-[1.03] active:scale-[0.97] transition-all duration-200"
                           title="View Source Code"
                         >
                           <GithubIcon size={14} />
@@ -214,7 +215,7 @@ export default function Projects() {
                         <button
                           type="button"
                           onClick={() => setSelectedProject(project.id)}
-                          className="inline-flex items-center justify-center text-xs font-semibold p-2.5 rounded-full bg-accent-subtle hover:bg-accent text-accent hover:text-white border border-accent-border transition-all active:scale-95"
+                          className="inline-flex items-center justify-center text-xs font-semibold p-2.5 rounded-full bg-accent-subtle hover:bg-accent text-accent hover:text-white border border-accent-border hover:scale-110 active:scale-95 transition-all duration-200 shadow-xs hover:shadow-[0_4px_14px_rgba(0,113,227,0.25)] cursor-pointer"
                           title="Open Detailed Modal"
                         >
                           <ArrowRight size={14} />
@@ -393,17 +394,18 @@ export default function Projects() {
                     href={activeProject.liveLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 bg-primary text-inverted hover:bg-black font-medium text-sm py-3 px-6 rounded-full shadow-sm hover:shadow-md transition-all active:scale-95"
+                    className="relative overflow-hidden group w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 bg-primary text-inverted hover:bg-black font-semibold text-sm py-3.5 px-6 rounded-full shadow-[0_4px_14px_rgba(0,0,0,0.12)] hover:shadow-[0_10px_25px_rgba(0,113,227,0.25)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
                   >
-                    <ExternalLink size={16} />
-                    <span>Visit Live Application</span>
+                    <span className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-[300%] transition-transform duration-1000 ease-out pointer-events-none" />
+                    <ExternalLink size={16} className="relative z-10 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <span className="relative z-10">Visit Live Application</span>
                   </a>
 
                   <a
                     href={activeProject.githubLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-black/[0.04] hover:bg-black/[0.08] text-primary font-medium text-sm py-3 px-6 rounded-full border border-black/[0.06] transition-all active:scale-95"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-black/[0.04] text-primary font-semibold text-sm py-3.5 px-6 rounded-full border border-black/[0.08] hover:border-accent/40 shadow-xs hover:shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
                   >
                     <GithubIcon size={16} />
                     <span>View GitHub Repository</span>

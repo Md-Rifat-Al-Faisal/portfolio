@@ -144,17 +144,11 @@ const TechLogos: Record<string, React.FC<{ className?: string }>> = {
   ),
 };
 
-interface TechItem {
-  name: string;
-  role: string;
-}
-
 interface SkillCategory {
   title: string;
   icon: typeof Layers;
   badgeColor: string;
-  description: string;
-  technologies: TechItem[];
+  technologies: string[];
 }
 
 const skillCategories: SkillCategory[] = [
@@ -162,59 +156,51 @@ const skillCategories: SkillCategory[] = [
     title: "Frontend & UI Architecture",
     icon: Layers,
     badgeColor: "bg-badge-blue-bg text-badge-blue-text border-badge-blue-border",
-    description:
-      "Crafting pixel-perfect, accessible, and reactive user interfaces with server-side rendering, client routing, and state orchestration.",
     technologies: [
-      { name: "React.js", role: "Component trees & custom reactive hooks" },
-      { name: "Next.js", role: "App Router, SSR, Server Components & ISR" },
-      { name: "TypeScript", role: "Strict type safety, interfaces & generics" },
-      { name: "JavaScript", role: "ES6+, async/await, closures & DOM APIs" },
-      { name: "Tailwind CSS", role: "Utility-first responsive design tokens" },
-      { name: "HTML", role: "Semantic layout, accessibility & SEO" },
-      { name: "CSS Flexbox", role: "Multidimensional adaptive layouts" },
+      "React.js",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "Tailwind CSS",
+      "HTML",
+      "CSS Flexbox",
     ],
   },
   {
     title: "Core Languages & CS Foundations",
     icon: Code2,
     badgeColor: "bg-badge-purple-bg text-badge-purple-text border-badge-purple-border",
-    description:
-      "Rigorous computational foundations: data structures, algorithmic efficiency, pointer logic, and object-oriented architectures.",
     technologies: [
-      { name: "Data Structures", role: "Trees, Graphs, Hash Maps & Dynamic Programming" },
-      { name: "Python", role: "Automation scripts, data pipelines & AI tooling" },
-      { name: "C++", role: "Memory management, pointers & algorithmic speed" },
-      { name: "Java", role: "OOP principles, enterprise classes & multithreading" },
-      { name: "C#", role: ".NET desktop apps & object modeling" },
+      "Data Structures",
+      "Python",
+      "C++",
+      "Java",
+      "C#",
     ],
   },
   {
     title: "Backend, Databases & AI Engines",
     icon: Cpu,
     badgeColor: "bg-badge-emerald-bg text-badge-emerald-text border-badge-emerald-border",
-    description:
-      "Authenticated APIs, robust NoSQL data storage, fuzzy search capabilities, and local deep learning model integration.",
     technologies: [
-      { name: "MongoDB", role: "NoSQL document schemas & aggregation pipelines" },
-      { name: "BetterAuth", role: "Session management & secure authentication" },
-      { name: "Real-ESRGAN", role: "AI super-resolution & image upscaling models" },
-      { name: "Fuse.js", role: "Sub-millisecond client-side fuzzy search" },
+      "MongoDB",
+      "BetterAuth",
+      "Real-ESRGAN",
+      "Fuse.js",
     ],
   },
   {
     title: "Platforms, DevOps & Tools",
     icon: Terminal,
     badgeColor: "bg-badge-amber-bg text-badge-amber-text border-badge-amber-border",
-    description:
-      "Modern development environments, version control hygiene, continuous deployment pipelines, and intelligent AI agent workflows.",
     technologies: [
-      { name: "Git", role: "Branching strategies, rebase & clean commits" },
-      { name: "Github", role: "CI/CD actions, repo collaboration & PRs" },
-      { name: "Vercel", role: "Edge deployments, preview environments & DNS" },
-      { name: "Netlify", role: "Static builds, webhooks & asset hosting" },
-      { name: "Antigravity", role: "Agentic coding orchestration & workflows" },
-      { name: "Vscode", role: "Workspaces, debugging & extensions" },
-      { name: "Ms office", role: "Documentation, presentation & collaboration" },
+      "Git",
+      "Github",
+      "Vercel",
+      "Netlify",
+      "Antigravity",
+      "Vscode",
+      "Ms office",
     ],
   },
 ];
@@ -243,7 +229,7 @@ export default function Skills() {
           </h2>
 
           <p className="text-secondary text-base md:text-lg max-w-2xl mx-auto">
-            Comprehensive stack across 23 core technologies, frameworks, and developer tools spanning modern full-stack engineering.
+            Comprehensive stack across 23 core technologies, frameworks, and developer tools powering modern web systems.
           </p>
         </div>
 
@@ -259,60 +245,49 @@ export default function Skills() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
-                className="bg-white/70 backdrop-blur-2xl border border-black/[0.06] rounded-3xl p-6 md:p-8 shadow-[0_10px_35px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_45px_rgba(0,0,0,0.06)] hover:border-accent/30 transition-all duration-300 flex flex-col justify-between"
+                className="bg-white/70 backdrop-blur-2xl border border-black/[0.06] rounded-3xl p-6 md:p-8 shadow-[0_10px_35px_rgba(0,0,0,0.03)] hover:shadow-[0_18px_48px_rgba(0,113,227,0.08)] hover:border-accent/30 transition-all duration-300"
               >
-                <div>
-                  {/* Category Header */}
-                  <div className="flex items-center justify-between gap-3 mb-4 pb-4 border-b border-black/[0.05]">
-                    <div className="flex items-center gap-3">
-                      <div
-                        className={`w-10 h-10 rounded-2xl flex items-center justify-center border shadow-xs ${category.badgeColor}`}
-                      >
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <h3 className="text-xl font-bold text-primary">
-                          {category.title}
-                        </h3>
-                        <span className="text-xs text-muted font-medium">
-                          {category.technologies.length} Technologies
-                        </span>
-                      </div>
+                {/* Category Header */}
+                <div className="flex items-center justify-between gap-3 mb-6 pb-4 border-b border-black/[0.05]">
+                  <div className="flex items-center gap-3">
+                    <div
+                      className={`w-10 h-10 rounded-2xl flex items-center justify-center border shadow-xs ${category.badgeColor}`}
+                    >
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold text-primary">
+                        {category.title}
+                      </h3>
+                      <span className="text-xs text-muted font-medium">
+                        {category.technologies.length} Technologies
+                      </span>
                     </div>
                   </div>
+                </div>
 
-                  <p className="text-xs text-secondary leading-relaxed mb-6 font-normal">
-                    {category.description}
-                  </p>
+                {/* Sleek Stack Name Grid with Logos */}
+                <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {category.technologies.map((techName) => {
+                    const LogoComponent = TechLogos[techName];
 
-                  {/* Creative Grid of Tech Stack Badges with SVGs */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {category.technologies.map((tech) => {
-                      const LogoComponent = TechLogos[tech.name];
-
-                      return (
-                        <div
-                          key={tech.name}
-                          className="flex items-center gap-3 p-2.5 rounded-2xl bg-white/60 hover:bg-white border border-black/[0.04] hover:border-accent/40 hover:shadow-xs hover:-translate-y-0.5 transition-all duration-200 group"
-                        >
-                          {/* Tech Logo */}
-                          <div className="w-8 h-8 rounded-xl bg-black/[0.03] group-hover:bg-accent-subtle flex items-center justify-center text-primary group-hover:text-accent transition-colors duration-200 p-1.5 border border-black/[0.04] flex-shrink-0">
-                            {LogoComponent && <LogoComponent className="w-full h-full" />}
-                          </div>
-
-                          {/* Tech Name & Role */}
-                          <div className="min-w-0 flex-1">
-                            <p className="text-sm font-semibold text-primary group-hover:text-accent transition-colors duration-150 truncate">
-                              {tech.name}
-                            </p>
-                            <p className="text-[11px] text-muted truncate">
-                              {tech.role}
-                            </p>
-                          </div>
+                    return (
+                      <div
+                        key={techName}
+                        className="flex items-center gap-2.5 px-3.5 py-3 rounded-2xl bg-white/70 hover:bg-white border border-black/[0.05] hover:border-accent/40 shadow-xs hover:shadow-[0_4px_16px_rgba(0,113,227,0.12)] hover:-translate-y-0.5 hover:scale-[1.02] active:scale-98 transition-all duration-200 group cursor-default"
+                      >
+                        {/* Crisp SVG Logo Container */}
+                        <div className="w-7 h-7 rounded-xl bg-black/[0.03] group-hover:bg-accent-subtle flex items-center justify-center text-primary group-hover:text-accent p-1.5 border border-black/[0.04] flex-shrink-0 transition-colors">
+                          {LogoComponent && <LogoComponent className="w-full h-full" />}
                         </div>
-                      );
-                    })}
-                  </div>
+
+                        {/* Stack Name Only */}
+                        <span className="text-sm font-semibold text-primary group-hover:text-accent transition-colors truncate">
+                          {techName}
+                        </span>
+                      </div>
+                    );
+                  })}
                 </div>
               </motion.div>
             );
