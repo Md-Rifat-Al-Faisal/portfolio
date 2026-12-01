@@ -2,8 +2,23 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, RotateCw, Sparkles, X, CheckCircle2, ArrowRight } from "lucide-react";
+import {
+  ExternalLink,
+  RotateCw,
+  Sparkles,
+  X,
+  CheckCircle2,
+  ArrowRight,
+  ArrowLeft,
+  Layers,
+} from "lucide-react";
+import {
+  projects as allProjects,
+  featuredProjects,
+  type ProjectItem,
+} from "@/data/projects";
 
 const GithubIcon = ({ size = 16 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
@@ -11,69 +26,17 @@ const GithubIcon = ({ size = 16 }: { size?: number }) => (
   </svg>
 );
 
-const projects = [
-  {
-    id: 1,
-    title: "Bazar Dor",
-    description: "Full-Stack Next.js E-Commerce Platform",
-    image: "/projects/bazar-dor.png",
-    tagline: "E-Commerce",
-    badgeColor: "bg-badge-blue-bg text-badge-blue-text border-badge-blue-border",
-    techStack: [
-      "Next.js App Router",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "BetterAuth",
-    ],
-    challenges:
-      "Architected secure session management and implemented high-efficiency, sub-second client-side routing, filtering, and catalog state hydration.",
-    futurePlans:
-      "Integrating Stripe & bKash payment gateways, plus a full merchant analytics and inventory management control plane.",
-    liveLink: "https://bazar-dor-eight-beta.vercel.app/",
-    githubLink: "https://github.com/Md-Rifat-Al-Faisal/bazar-dor",
-  },
-  {
-    id: 2,
-    title: "RenoCalcHub",
-    description: "High-Performance Construction Calculator Suite",
-    image: "/projects/renocalchub.png",
-    tagline: "Calculators",
-    badgeColor: "bg-badge-emerald-bg text-badge-emerald-text border-badge-emerald-border",
-    techStack: [
-      "JavaScript",
-      "HTML/CSS",
-      "Tailwind CSS",
-      "Python (automation)",
-      "Fuse.js",
-    ],
-    challenges:
-      "Synthesizing high-precision mathematical formulas across 27+ calculators while maintaining sub-millisecond client-side fuzzy search speeds using Fuse.js.",
-    futurePlans:
-      "Migrating to Next.js 16 Server Components and introducing saved user calculation histories with PDF quotation exports.",
-    liveLink: "https://renocalchub.com",
-    githubLink: "https://github.com/Md-Rifat-Al-Faisal/RenoCalcHub",
-  },
-  {
-    id: 3,
-    title: "ArtScale",
-    description: "AI-Powered Image Upscaling Desktop Application",
-    image: "/projects/artscale.png",
-    tagline: "AI Desktop App",
-    badgeColor: "bg-badge-purple-bg text-badge-purple-text border-badge-purple-border",
-    techStack: ["React", "Electron", "Python", "Real-ESRGAN"],
-    challenges:
-      "Bridging a local Python Real-ESRGAN super-resolution deep learning model with an Electron-React desktop client seamlessly without IPC bottlenecking.",
-    futurePlans:
-      "Adding multi-threaded batch upscaling, custom checkpoint fine-tuning, and cloud asset synchronization.",
-    liveLink: "https://art-scale-six.vercel.app/",
-    githubLink: "https://github.com/Md-Rifat-Al-Faisal/ArtScale",
-  },
-];
+const categories = ["All", "Full-Stack", "Web Tools", "AI & Desktop"] as const;
 
-export default function Projects() {
+interface ProjectsProps {
+  showAll?: boolean;
+}
+
+export default function Projects({ showAll = false }: ProjectsProps) {
   const [flippedCards, setFlippedCards] = useState<Record<number, boolean>>({});
   const [selectedProject, setSelectedProject] = useState<number | null>(null);
+  const [activeCategory, setActiveCategory] =
+    useState<(typeof categories)[number]>("All");
 
   const toggleFlip = (id: number) => {
     setFlippedCards((prev) => ({
@@ -82,10 +45,19 @@ export default function Projects() {
     }));
   };
 
-  const activeProject = projects.find((p) => p.id === selectedProject);
+  const baseProjects: ProjectItem[] = showAll ? allProjects : featuredProjects;
+  const displayedProjects =
+    showAll && activeCategory !== "All"
+      ? baseProjects.filter((p) => p.category === activeCategory)
+      : baseProjects;
+
+  const activeProject = allProjects.find((p) => p.id === selectedProject);
 
   return (
-    <section id="projects" className="py-24 relative">
+    <section
+      id="projects"
+      className={showAll ? "pt-32 pb-24 relative min-h-screen" : "py-24 relative"}
+    >
       <motion.div
         initial={{ opacity: 0, y: 25 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -93,34 +65,77 @@ export default function Projects() {
         transition={{ duration: 0.6, ease: "easeOut" }}
         className="max-w-6xl mx-auto px-6"
       >
+        {showAll && (
+          <div className="mb-8">
+            <Link
+              href="/#projects"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-secondary hover:text-accent bg-white/70 hover:bg-white px-4 py-2 rounded-full border border-black/[0.06] hover:border-accent/40 shadow-xs hover:shadow-sm hover:-translate-x-0.5 transition-all duration-200"
+            >
+              <ArrowLeft size={15} />
+              <span>Back to Portfolio</span>
+            </Link>
+          </div>
+        )}
+
         <div className="text-center mb-14">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent-subtle border border-accent-border mb-3 shadow-xs">
             <Sparkles size={14} className="text-accent" />
             <span className="text-xs font-semibold uppercase tracking-wider text-accent">
-              Portfolio Work
+              {showAll ? "Complete Archive" : "Portfolio Work"}
             </span>
           </div>
 
           <h2 className="text-4xl md:text-5xl font-bold text-primary tracking-tight mb-4">
-            Featured Projects
+            {showAll ? "All Projects" : "Featured Projects"}
           </h2>
 
           <p className="text-secondary text-base md:text-lg max-w-2xl mx-auto">
-            Architected for scalability, responsiveness, and speed. Click{" "}
+            {showAll
+              ? `Exploring all ${allProjects.length} shipped applications across full-stack marketplaces, civic platforms, developer tools, and desktop AI.`
+              : "Architected for scalability, responsiveness, and speed."}{" "}
+            Click{" "}
             <span className="text-accent font-semibold inline-flex items-center gap-1">
-              Flip Card <RotateCw size={14} className="inline" />
+              Flip <RotateCw size={14} className="inline" />
             </span>{" "}
-            to view technical architecture and engineering challenges.
+            to inspect architectural challenges and engineering roadmaps.
           </p>
+
+          {/* Category Filter Pills on /projects */}
+          {showAll && (
+            <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
+              {categories.map((category) => {
+                const count =
+                  category === "All"
+                    ? allProjects.length
+                    : allProjects.filter((p) => p.category === category).length;
+                const isActive = activeCategory === category;
+
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    onClick={() => setActiveCategory(category)}
+                    className={`px-4 py-2 rounded-full text-xs font-semibold border transition-all duration-200 cursor-pointer active:scale-95 ${
+                      isActive
+                        ? "bg-primary text-inverted border-primary shadow-sm"
+                        : "bg-white/70 hover:bg-white text-secondary hover:text-primary border-black/[0.06] hover:border-accent/40 shadow-xs"
+                    }`}
+                  >
+                    {category} ({count})
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         {/* 3D Flip Project Card Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 perspective-2000">
-          {projects.map((project) => {
+          {displayedProjects.map((project) => {
             const isFlipped = !!flippedCards[project.id];
 
             return (
-              <div key={project.id} className="relative min-h-[520px] w-full">
+              <div key={project.id} className="relative min-h-[550px] w-full">
                 <motion.div
                   animate={{ rotateY: isFlipped ? 180 : 0 }}
                   transition={{ duration: 0.65, ease: [0.23, 1, 0.32, 1] }}
@@ -139,7 +154,7 @@ export default function Projects() {
                           src={project.image}
                           alt={project.title}
                           fill
-                          className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                          className="object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
                           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                         />
                         <div className="absolute top-3.5 right-3.5 flex items-center gap-2">
@@ -197,7 +212,10 @@ export default function Projects() {
                           className="relative overflow-hidden group/btn flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-semibold py-2.5 rounded-full bg-primary text-inverted hover:bg-black hover:scale-[1.03] active:scale-[0.97] shadow-xs hover:shadow-[0_6px_20px_rgba(0,113,227,0.22)] transition-all duration-300"
                         >
                           <span className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 -translate-x-full group-hover/btn:translate-x-[300%] transition-transform duration-1000 ease-out pointer-events-none" />
-                          <ExternalLink size={13} className="relative z-10 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                          <ExternalLink
+                            size={13}
+                            className="relative z-10 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                          />
                           <span className="relative z-10">Live Demo</span>
                         </a>
 
@@ -303,6 +321,29 @@ export default function Projects() {
           })}
         </div>
 
+        {/* View All Projects CTA on Homepage */}
+        {!showAll && (
+          <div className="mt-14 flex justify-center">
+            <Link
+              href="/projects"
+              className="relative overflow-hidden group inline-flex items-center gap-3 bg-white/80 hover:bg-white text-primary font-semibold text-sm px-8 py-4 rounded-full border border-black/[0.08] hover:border-accent/40 shadow-[0_8px_25px_rgba(0,0,0,0.04)] hover:shadow-[0_14px_35px_rgba(0,113,227,0.16)] hover:scale-[1.03] active:scale-[0.97] transition-all duration-300"
+            >
+              <span className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-accent/10 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-[300%] transition-transform duration-1000 ease-out pointer-events-none" />
+              <Layers
+                size={17}
+                className="text-accent transition-transform duration-300 group-hover:scale-110"
+              />
+              <span className="relative z-10">
+                View All Projects ({allProjects.length})
+              </span>
+              <ArrowRight
+                size={17}
+                className="text-muted group-hover:text-accent transition-all duration-300 group-hover:translate-x-1"
+              />
+            </Link>
+          </div>
+        )}
+
         {/* Apple Frosted Modal Dialog */}
         <AnimatePresence>
           {activeProject && (
@@ -324,7 +365,7 @@ export default function Projects() {
                 <button
                   type="button"
                   onClick={() => setSelectedProject(null)}
-                  className="absolute top-5 right-5 p-2 rounded-full bg-black/[0.05] hover:bg-black/[0.1] text-secondary hover:text-primary transition-all active:scale-95"
+                  className="absolute top-5 right-5 p-2 rounded-full bg-black/[0.05] hover:bg-black/[0.1] text-secondary hover:text-primary transition-all active:scale-95 cursor-pointer"
                   aria-label="Close modal"
                 >
                   <X size={18} />
@@ -335,7 +376,7 @@ export default function Projects() {
                     src={activeProject.image}
                     alt={activeProject.title}
                     fill
-                    className="object-cover"
+                    className="object-cover object-top"
                   />
                   <div className="absolute top-3 left-3">
                     <span
@@ -397,7 +438,10 @@ export default function Projects() {
                     className="relative overflow-hidden group w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 bg-primary text-inverted hover:bg-black font-semibold text-sm py-3.5 px-6 rounded-full shadow-[0_4px_14px_rgba(0,0,0,0.12)] hover:shadow-[0_10px_25px_rgba(0,113,227,0.25)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
                   >
                     <span className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-[300%] transition-transform duration-1000 ease-out pointer-events-none" />
-                    <ExternalLink size={16} className="relative z-10 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ExternalLink
+                      size={16}
+                      className="relative z-10 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
                     <span className="relative z-10">Visit Live Application</span>
                   </a>
 
