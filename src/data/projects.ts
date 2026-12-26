@@ -94,6 +94,34 @@ export const projects: ProjectItem[] = [
     githubLink: "https://github.com/Md-Rifat-Al-Faisal/RenoCalcHub",
   },
   {
+    id: 6,
+    title: "DineDeck",
+    description:
+      "Curated Catering & Event Dining Platform with Pay-After-Completion & Gemini AI",
+    image: "/projects/dinedeck.png",
+    tagline: "Catering Platform",
+    category: "Full-Stack",
+    featured: false,
+    badgeColor:
+      "bg-badge-emerald-bg text-badge-emerald-text border-badge-emerald-border",
+    techStack: [
+      "Next.js 16",
+      "React 19",
+      "Tailwind CSS",
+      "Express 5",
+      "MongoDB",
+      "BetterAuth",
+      "SSLCommerz",
+      "Gemini AI",
+    ],
+    challenges:
+      "Built a three-role Pay-After-Completion catering workflow with immutable menu snapshots, same-origin BetterAuth JWKS proxy, MongoDB ACID transactions for SSLCommerz settlement verification, and a grounded Google Gemini AI concierge.",
+    futurePlans:
+      "Adding live caterer kitchen prep telemetry, multi-branch scheduling calendars, and automated VAT-compliant B2B corporate billing.",
+    liveLink: "https://dine-deck-client.vercel.app",
+    githubLink: "https://github.com/Md-Rifat-Al-Faisal/DineDeck-client",
+  },
+  {
     id: 4,
     title: "Bazar Dor",
     description: "Full-Stack Next.js E-Commerce Platform",
