@@ -16,6 +16,34 @@ export interface ProjectItem {
 
 export const projects: ProjectItem[] = [
   {
+    id: 6,
+    title: "DineDeck",
+    description:
+      "Curated Catering & Event Dining Platform with Pay-After-Completion & Gemini AI",
+    image: "/projects/dinedeck.png",
+    tagline: "Catering Platform",
+    category: "Full-Stack",
+    featured: true,
+    badgeColor:
+      "bg-badge-emerald-bg text-badge-emerald-text border-badge-emerald-border",
+    techStack: [
+      "Next.js 16",
+      "React 19",
+      "Tailwind CSS",
+      "Express 5",
+      "MongoDB",
+      "BetterAuth",
+      "SSLCommerz",
+      "Gemini AI",
+    ],
+    challenges:
+      "Built a three-role Pay-After-Completion catering workflow with immutable menu snapshots, same-origin BetterAuth JWKS proxy, MongoDB ACID transactions for SSLCommerz settlement verification, and a grounded Google Gemini AI concierge.",
+    futurePlans:
+      "Adding live caterer kitchen prep telemetry, multi-branch scheduling calendars, and automated VAT-compliant B2B corporate billing.",
+    liveLink: "https://dine-deck-client.vercel.app",
+    githubLink: "https://github.com/Md-Rifat-Al-Faisal/DineDeck-client",
+  },
+  {
     id: 1,
     title: "GearNest",
     description:
@@ -43,33 +71,6 @@ export const projects: ProjectItem[] = [
     githubLink: "https://github.com/Md-Rifat-Al-Faisal/gearnest-client",
   },
   {
-    id: 2,
-    title: "CivicConnect",
-    description:
-      "Community Social Development & Volunteer Coordination Platform",
-    image: "/projects/civicconnect.png",
-    tagline: "Civic Tech",
-    category: "Full-Stack",
-    featured: true,
-    badgeColor:
-      "bg-badge-emerald-bg text-badge-emerald-text border-badge-emerald-border",
-    techStack: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Tailwind CSS",
-      "BetterAuth",
-      "Express.js",
-      "MongoDB",
-    ],
-    challenges:
-      "Built dynamic event discovery with future-date validation, one-click volunteer RSVP backed by unique compound indexes, BetterAuth email/Google OAuth sessions issuing JWKS-verified JWTs, and cascading RSVP cleanup on event deletion.",
-    futurePlans:
-      "Introducing district-level geospatial volunteer heatmaps, verified NGO partner badges, and QR check-in passes for local drives.",
-    liveLink: "https://civicconnect-client.vercel.app",
-    githubLink: "https://github.com/Md-Rifat-Al-Faisal/gathergood-client",
-  },
-  {
     id: 3,
     title: "RenoCalcHub",
     description: "High-Performance Construction Calculator Suite",
@@ -94,12 +95,12 @@ export const projects: ProjectItem[] = [
     githubLink: "https://github.com/Md-Rifat-Al-Faisal/RenoCalcHub",
   },
   {
-    id: 6,
-    title: "DineDeck",
+    id: 2,
+    title: "CivicConnect",
     description:
-      "Curated Catering & Event Dining Platform with Pay-After-Completion & Gemini AI",
-    image: "/projects/dinedeck.png",
-    tagline: "Catering Platform",
+      "Community Social Development & Volunteer Coordination Platform",
+    image: "/projects/civicconnect.png",
+    tagline: "Civic Tech",
     category: "Full-Stack",
     featured: false,
     badgeColor:
@@ -107,19 +108,18 @@ export const projects: ProjectItem[] = [
     techStack: [
       "Next.js 16",
       "React 19",
+      "TypeScript",
       "Tailwind CSS",
-      "Express 5",
-      "MongoDB",
       "BetterAuth",
-      "SSLCommerz",
-      "Gemini AI",
+      "Express.js",
+      "MongoDB",
     ],
     challenges:
-      "Built a three-role Pay-After-Completion catering workflow with immutable menu snapshots, same-origin BetterAuth JWKS proxy, MongoDB ACID transactions for SSLCommerz settlement verification, and a grounded Google Gemini AI concierge.",
+      "Built dynamic event discovery with future-date validation, one-click volunteer RSVP backed by unique compound indexes, BetterAuth email/Google OAuth sessions issuing JWKS-verified JWTs, and cascading RSVP cleanup on event deletion.",
     futurePlans:
-      "Adding live caterer kitchen prep telemetry, multi-branch scheduling calendars, and automated VAT-compliant B2B corporate billing.",
-    liveLink: "https://dine-deck-client.vercel.app",
-    githubLink: "https://github.com/Md-Rifat-Al-Faisal/DineDeck-client",
+      "Introducing district-level geospatial volunteer heatmaps, verified NGO partner badges, and QR check-in passes for local drives.",
+    liveLink: "https://civicconnect-client.vercel.app",
+    githubLink: "https://github.com/Md-Rifat-Al-Faisal/gathergood-client",
   },
   {
     id: 4,
